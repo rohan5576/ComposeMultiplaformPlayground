@@ -1,3 +1,4 @@
+import org.jetbrains.compose.ExperimentalComposeLibrary
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
@@ -33,16 +34,7 @@ kotlin {
     jvm()
     
     sourceSets {
-        androidMain.dependencies {
-            implementation(compose.preview)
-            implementation(libs.androidx.activity.compose)
-            implementation("io.ktor:ktor-client-android:2.3.4")
 
-        }
-
-        iosMain.dependencies {
-            implementation("io.ktor:ktor-client-darwin:2.3.4")
-        }
         commonMain.dependencies {
             implementation(compose.runtime)
             implementation(compose.foundation)
@@ -55,7 +47,6 @@ kotlin {
             implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
             implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
             implementation("io.ktor:ktor-client-core:2.3.4")
-            implementation("io.ktor:ktor-client-plugins:2.3.4")
             implementation("io.ktor:ktor-client-content-negotiation:2.3.4")
             implementation("io.ktor:ktor-serialization-kotlinx-json:2.3.4")
             implementation("dev.icerock.moko:mvvm-core:0.16.1") // only ViewModel, EventsDispatcher, Dispatchers.UI
@@ -68,6 +59,17 @@ kotlin {
         jvmMain.dependencies {
             implementation(compose.desktop.currentOs)
             implementation(libs.kotlinx.coroutinesSwing)
+        }
+
+        androidMain.dependencies {
+            implementation(compose.preview)
+            implementation(libs.androidx.activity.compose)
+
+
+        }
+
+        iosMain.dependencies {
+            implementation("io.ktor:ktor-client-darwin:2.3.4")
         }
     }
 }
@@ -114,3 +116,49 @@ compose.desktop {
         }
     }
 }
+
+/*
+sourceSets {
+
+    commonMain.dependencies {
+        implementation(compose.runtime)
+        implementation(compose.foundation)
+        implementation(compose.material3)
+        implementation(compose.ui)
+        implementation(compose.components.resources)
+        implementation(compose.components.uiToolingPreview)
+        implementation(libs.androidx.lifecycle.viewmodelCompose)
+        implementation(libs.androidx.lifecycle.runtimeCompose)
+        @OptIn(ExperimentalComposeLibrary::class)
+        implementation(compose.components.resources)
+
+        implementation(libs.kotlinx.coroutines.core)
+        implementation(libs.kotlinx.serialization.json)
+
+        implementation(libs.ktor.client.core)
+        implementation(libs.ktor.client.content.negotiation)
+        implementation(libs.ktor.serialization.kotlinx.json)
+
+        api(libs.image.loader)
+
+    }
+    commonTest.dependencies {
+        implementation(libs.kotlin.test)
+    }
+    jvmMain.dependencies {
+        implementation(compose.desktop.currentOs)
+        implementation(libs.kotlinx.coroutinesSwing)
+    }
+
+
+
+    androidMain.dependencies {
+        implementation(libs.ktor.client.android)
+    }
+
+    iosMain.dependencies {
+        implementation(libs.ktor.client.darwin)
+
+    }
+}
+}*/

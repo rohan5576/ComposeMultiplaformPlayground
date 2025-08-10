@@ -1,4 +1,12 @@
 package org.example.project.data
 
-data class Rating(val rate: Double? = 0.0,
-                  val count: Int? = 0)
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class Rating(
+    @SerialName("count")
+    val count: Int? = null,
+    @SerialName("rate")
+    val rate: Double? = null
+)

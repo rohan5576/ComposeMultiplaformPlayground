@@ -80,7 +80,7 @@ fun AppContent(homeViewModel: HomeViewModel){
                        val painter = rememberImagePainter(url = product.image.toString())
                       Image(painter, modifier = Modifier.height(130.dp), contentDescription = product.title)
 
-                      Text(product.title, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                      Text(product.title.toString(), maxLines = 2, overflow = TextOverflow.Ellipsis)
                   }
               }
                 }
